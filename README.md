@@ -1,4 +1,4 @@
-# Smart TSP Solver <sup>v1.0.0</sup>
+# Smart TSP Solver <sup>v1.0.1</sup>
 
 ---
 
@@ -24,28 +24,38 @@ clustered data while maintaining practical computational efficiency.
 
 ---
 
+## ⚠️ Disclaimer
+
+**By using this software, you agree to the full disclaimer terms.**
+
+**Summary:** Software provided "AS IS" without warranty. You assume all risks.
+
+**Full legal disclaimer:** See [DISCLAIMER.md](https://github.com/smartlegionlab/smart-tsp-solver/blob/master/DISCLAIMER.md)
+
+---
+
 > **Research-driven design:** This library implements cutting-edge spatial optimization 
 > techniques including **dynamic gravitational attraction modeling** and **angular-radial 
 > spatial indexing** for intelligent pathfinding.
 
-## 🚀 Features
+## Features
 
-*   **🧠 Dynamic Gravity Algorithms:** Physics-inspired approach simulating momentum and gravitational attraction for natural, efficient routing
-*   **📊 Angular-Radial Methods:** Space-partitioning heuristics with adaptive look-ahead for superior performance on geographical data
-*   **⚡ Benchmarking Framework:** Professional-grade testing infrastructure with configurable scenarios and detailed metrics
-*   **🦾 High-Performance Core:** Numba JIT compilation with cache optimization for near-native execution speed
+*   **Dynamic Gravity Algorithms:** Physics-inspired approach simulating momentum and gravitational attraction for natural, efficient routing
+*   **Angular-Radial Methods:** Space-partitioning heuristics with adaptive look-ahead for superior performance on geographical data
+*   **Benchmarking Framework:** Professional-grade testing infrastructure with configurable scenarios and detailed metrics
+*   **High-Performance Core:** Numba JIT compilation with cache optimization for near-native execution speed
 
-## 🔬 Scientific Foundation
+## Scientific Foundation
 
 ---
 
-## 🧠 Algorithmic Innovations
+## Algorithmic Innovations
 
 Library implements two advanced heuristic approaches, each tackling the classic speed-quality trade-off in a unique way.
 
 ---
 
-### 🧲 Dynamic Gravity Approach
+### Dynamic Gravity Approach
 
 **Complexity:** `O(n²)`
 
@@ -57,7 +67,7 @@ Library implements two advanced heuristic approaches, each tackling the classic 
 
 ---
 
-### 📐 Angular-Radial Method
+### Angular-Radial Method
 
 **Complexity:** `O(n²)` *with near O(n·log n) practical performance*
 
@@ -73,7 +83,7 @@ Library implements two advanced heuristic approaches, each tackling the classic 
 
 A traveling salesman problem (TSP) solver using hierarchical decomposition and metaheuristics.
 
-## 🧠 Algorithm Overview
+## Algorithm Overview
 
 ### Core Philosophy: Divide-and-Conquer with Geometric Intelligence
 
@@ -110,7 +120,7 @@ All algorithms are compared against a **highly optimized greedy implementation**
 
 This ensures fair comparison against a professionally implemented baseline rather than naive reference implementations.
 
-## 📦 Installation
+## Installation
 
 ### Install
 
@@ -231,7 +241,7 @@ if __name__ == '__main__':
 ```
 
 
-### 🚀 Example
+### Example
 
 ```bash
 git clone https://github.com/smartlegionlab/smart-tsp-solver.git
@@ -242,15 +252,15 @@ pip install -r requirements.txt
 python main.py
 ```
 
-## 📊 Comprehensive Performance Analysis
+## Comprehensive Performance Analysis
 
 ### Experimental Results
 
-### 📊 Smart TSP Algorithms Benchmark Report
+### Smart TSP Algorithms Benchmark Report
 
 Our comprehensive benchmarking reveals a clear performance-quality tradeoff across different problem scales, highlighting the strengths of each algorithm.
 
-#### 🔵 Dataset: 100 Points (Random Distribution)
+#### Dataset: 100 Points (Random Distribution)
 
 **Key Insight:** For small-scale problems, the **Dynamic-gravity v2** algorithm demonstrates the best balance, achieving near-optimal path quality while maintaining near-real-time performance.
 
@@ -262,7 +272,7 @@ Our comprehensive benchmarking reveals a clear performance-quality tradeoff acro
 | Angular-radial v2 | 0.0086 | +469% | **850.62** | **BASELINE** | `look_ahead=100` |
 | Angular-radial v1 | 0.0812 | +5243% | **850.62** | **BASELINE** | `look_ahead=100` |
 
-#### 🔴 Dataset: 1001 Points (Large Random Distribution)
+#### Dataset: 1001 Points (Large Random Distribution)
 
 **Key Insight:** For large-scale problems, **Angular-radial v2** becomes the undisputed leader in solution quality (providing a **17.3%** shorter route than the Greedy algorithm). Its acceptable processing time makes it ideal for quality-sensitive offline applications.
 
@@ -274,7 +284,7 @@ Our comprehensive benchmarking reveals a clear performance-quality tradeoff acro
 | **Angular-radial v2** | 0.1346 | +5647% | **2545.21** | **BASELINE** | `look_ahead=1001` |
 | Angular-radial v1 | 0.2555 | +10809% | **2545.21** | **BASELINE** | `look_ahead=1001` |
 
-### 🎯 Key Insights & Analysis
+### Key Insights & Analysis
 
 1.  **Algorithm Evolution (v1 vs. v2):**
     *   **Angular-radial v2** shows a **~2x speedup** over v1 while delivering identical, best-in-class route quality.
@@ -291,14 +301,14 @@ Our comprehensive benchmarking reveals a clear performance-quality tradeoff acro
     *   **Millisecond Response:** **Dynamic-gravity v2** for balanced needs and medium-scale problems.
     *   **Best Quality:** **Angular-radial v2** for final calculations and offline processing where route cost is paramount.
 
-## 🎨 Advanced Visualization
+## Advanced Visualization
 
 ![LOGO](https://github.com/smartlegionlab/smart-tsp-solver/raw/master/data/images/tsp100.png)
 ![LOGO](https://github.com/smartlegionlab/smart-tsp-solver/raw/master/data/images/tsp1001.png)
 ![LOGO](https://github.com/smartlegionlab/smart-tsp-solver/raw/master/data/images/tsp_25_08_25.png)
 *Visual analysis showing Angular-radial's optimal sector-based routing, Dynamic-gravity's smooth trajectories, Greedy's suboptimal clustering*
 
-## 🏗️ Architecture & Implementation
+## Architecture & Implementation
 
 ### Performance Optimization
 
@@ -309,7 +319,7 @@ Our comprehensive benchmarking reveals a clear performance-quality tradeoff acro
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Alexander Suvorov**
 
@@ -319,7 +329,7 @@ Our comprehensive benchmarking reveals a clear performance-quality tradeoff acro
 
 *Explore other projects on [GitHub](https://github.com/smartlegionlab).*
 
-## 🔗 Related Research
+## Related Research
 
 For those interested in the theoretical foundations:
 
@@ -331,26 +341,15 @@ For those interested in the theoretical foundations:
 
 ---
 
-## 📜 License & Disclaimer
+## License
 
-BSD 3-Clause License
+BSD 3-Clause License: **[LICENSE](https://github.com/smartlegionlab/smart-tsp-solver/blob/master/LICENSE)**
 
-Copyright (c) 2025, Alexander Suvorov
-
-    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-    DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-    FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-    DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-    SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-    OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-    OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Copyright (©) 2026, **[Alexander Suvorov](https://github.com/smartlegionlab)**
 
 ---
 
-## 📊 Sample Output
+## Sample Output
 
 ```
 ==================================================
