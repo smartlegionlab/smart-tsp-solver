@@ -1,10 +1,4 @@
-# Smart TSP Solver <sup>v1.0.1</sup>
-
----
-
-A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. 
-Features advanced algorithms that outperform classical methods by **25%** on real-world 
-clustered data while maintaining practical computational efficiency.
+# Smart TSP Solver
 
 ---
 
@@ -24,13 +18,26 @@ clustered data while maintaining practical computational efficiency.
 
 ---
 
-## ⚠️ Disclaimer
+A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. 
+Features advanced algorithms that outperform classical methods by **25%** on real-world 
+clustered data while maintaining practical computational efficiency.
 
-**By using this software, you agree to the full disclaimer terms.**
+---
 
-**Summary:** Software provided "AS IS" without warranty. You assume all risks.
+## Ecosystem
 
-**Full legal disclaimer:** See [DISCLAIMER.md](https://github.com/smartlegionlab/smart-tsp-solver/blob/master/DISCLAIMER.md)
+**Smart TSP Solver** is part of the [NP Problem Ecosystem](https://smartlegionlab.github.io/ecosystems/np-problem-ecosystem.html) - a family of exact and heuristic solvers for NP-complete problems such as the Traveling Salesman Problem, from provably optimal solutions to large-scale heuristics, with a professional benchmark framework, grounded in the Position-Candidate-Hypothesis (PCH) paradigm.
+
+| Project                                | Description                                                                                                                                                                                                                                                                   | Site                                                                                          | Repository                                                                         |
+|----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| Exact TSP Solver (Rust)                | Dual-mode TSP solver in Rust: exact Branch & Bound with proven optimality, plus heuristic threshold search with reference gap.                                                                                                                                                | [Page](https://smartlegionlab.github.io/projects/exact-tsp-solver-rs.html)                    | [GitHub](https://github.com/smartlegionlab/exact-tsp-solver-rs)                    |
+| Exact TSP Solver                       | A dual-mode solver for the Traveling Salesman Problem written in Go, featuring exact Branch & Bound with proven optimality and heuristic threshold search with reference gap.                                                                                                 | [Page](https://smartlegionlab.github.io/projects/exact-tsp-solver.html)                       | [GitHub](https://github.com/smartlegionlab/exact-tsp-solver)                       |
+| Smart TSP Oracle                       | A high-performance, exact solver for the Traveling Salesman Problem (TSP) implemented in Python. Utilizes an intelligent Branch and Bound algorithm with adaptive thresholding to find the globally optimal solution for small to medium-sized TSP instances.                 | [Page](https://smartlegionlab.github.io/projects/smart-tsp-oracle.html)                       | [GitHub](https://github.com/smartlegionlab/smart-tsp-oracle)                       |
+| Smart TSP Benchmark                    | Professional algorithm testing infrastructure with customizable scenarios and detailed metrics.                                                                                                                                                                               | [Page](https://smartlegionlab.github.io/projects/smart-tsp-benchmark.html)                    | [GitHub](https://github.com/smartlegionlab/smart-tsp-benchmark)                    |
+| Smart TSP Solver                       | A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Features advanced algorithms that outperform classical methods by 25% on real-world clustered data while maintaining practical computational efficiency. | [Page](https://smartlegionlab.github.io/projects/smart-tsp-solver.html)                       | [GitHub](https://github.com/smartlegionlab/smart-tsp-solver)                       |
+| smart-pch-tsp-rs                       | Universal TSP path improver using the PCH (Position-Candidate-Hypothesis) paradigm. PCH takes ANY TSP path (from ANY algorithm), statistically analyzes it, and synthesizes a shorter path.                                                                                   | [Page](https://smartlegionlab.github.io/projects/smart-pch-tsp-rs.html)                       | [GitHub](https://github.com/smartlegionlab/smart-pch-tsp-rs)                       |
+| smart-dynamic-gravity-tsp-rs           | A high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.                                                                                                                                                   | [Page](https://smartlegionlab.github.io/projects/smart-dynamic-gravity-tsp-rs.html)           | [GitHub](https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs)           |
+| Position-Candidate-Hypothesis Paradigm | A theoretical paradigm for structural-statistical analysis of NP-complete problems. Shifting focus from combinatorial search to structural decomposition.                                                                                                                     | [Page](https://smartlegionlab.github.io/research/position-candidate-hypothesis-paradigm.html) | [GitHub](https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm) |
 
 ---
 
@@ -61,8 +68,8 @@ Library implements two advanced heuristic approaches, each tackling the classic 
 
 **Concept:** This algorithm models a physical process of attraction, where the next point is selected based on a combination of proximity and current direction of movement. The `delta` parameter acts as an "inertia coefficient," preventing sharp turns and creating smooth, natural-looking routes.
 
-| Strengths | Ideal Use Case |
-| :--- | :--- |
+| Strengths                                                                                             | Ideal Use Case                                                     |
+|:------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------|
 | • Predictable execution time<br>• Consistently high solution quality<br>• Efficient cluster traversal | The balance of speed and quality, processing medium-sized datasets |
 
 ---
@@ -73,8 +80,8 @@ Library implements two advanced heuristic approaches, each tackling the classic 
 
 **Concept:** A "smart look-ahead" strategy (`look_ahead`). Points are pre-sorted in a polar coordinate system, which drastically narrows the search space for each subsequent choice. This is equivalent to a navigator scanning the nearest sector on the horizon instead of re-examining the entire map every time.
 
-| Strengths | Ideal Use Case |
-| :--- | :--- |
+| Strengths                                                                                                                | Ideal Use Case                                                                |
+|:-------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------|
 | • Best-in-class final route quality<br>• Near-linear practical performance<br>• Exceptional efficiency on clustered data | Offline calculations where route length is critical and tasks require scaling |
 
 ---
@@ -99,11 +106,11 @@ human problem-solving strategies for large-scale routing:
 
 ### Performance Comparison
 
-| Algorithm | Complexity | Quality | Speed | Primary Use Case |
-| :--- | :--- | :--- | :--- | :--- |
-| **Greedy v2** | `O(n²)` | ███░░ | █████ | Real-time, microseconds |
-| **Dynamic-gravity v2** | `O(n²)` | █████ | ████░ | Balanced, milliseconds |
-| **Angular-radial v2** | `O(n²)`* | █████ | ███░░ | Quality, offline |
+| Algorithm              | Complexity | Quality | Speed | Primary Use Case        |
+|:-----------------------|:-----------|:--------|:------|:------------------------|
+| **Greedy v2**          | `O(n²)`    | ███░░   | █████ | Real-time, microseconds |
+| **Dynamic-gravity v2** | `O(n²)`    | █████   | ████░ | Balanced, milliseconds  |
+| **Angular-radial v2**  | `O(n²)`*   | █████   | ███░░ | Quality, offline        |
 
 *Practical performance approaches O(n·log n) due to spatial heuristics.*
 *Worst-case complexity. Practical performance is near O(n·log n) due to spatial heuristics
@@ -264,25 +271,25 @@ Our comprehensive benchmarking reveals a clear performance-quality tradeoff acro
 
 **Key Insight:** For small-scale problems, the **Dynamic-gravity v2** algorithm demonstrates the best balance, achieving near-optimal path quality while maintaining near-real-time performance.
 
-| Algorithm | Time (s) | Δ vs Best | Route Length | Δ vs Best | Parameters |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Greedy v2 | **0.0015** | **BASELINE** | 1026.37 | +20.66% | `start_point=0` |
-| Dynamic-gravity v1 | 0.0071 | +367% | 850.86 | +0.03% | `delta=0.5` |
-| **Dynamic-gravity v2** | 0.0071 | +367% | 856.14 | +0.65% | `delta=0.5` |
-| Angular-radial v2 | 0.0086 | +469% | **850.62** | **BASELINE** | `look_ahead=100` |
-| Angular-radial v1 | 0.0812 | +5243% | **850.62** | **BASELINE** | `look_ahead=100` |
+| Algorithm              | Time (s)   | Δ vs Best    | Route Length | Δ vs Best    | Parameters       |
+|:-----------------------|:-----------|:-------------|:-------------|:-------------|:-----------------|
+| Greedy v2              | **0.0015** | **BASELINE** | 1026.37      | +20.66%      | `start_point=0`  |
+| Dynamic-gravity v1     | 0.0071     | +367%        | 850.86       | +0.03%       | `delta=0.5`      |
+| **Dynamic-gravity v2** | 0.0071     | +367%        | 856.14       | +0.65%       | `delta=0.5`      |
+| Angular-radial v2      | 0.0086     | +469%        | **850.62**   | **BASELINE** | `look_ahead=100` |
+| Angular-radial v1      | 0.0812     | +5243%       | **850.62**   | **BASELINE** | `look_ahead=100` |
 
 #### Dataset: 1001 Points (Large Random Distribution)
 
 **Key Insight:** For large-scale problems, **Angular-radial v2** becomes the undisputed leader in solution quality (providing a **17.3%** shorter route than the Greedy algorithm). Its acceptable processing time makes it ideal for quality-sensitive offline applications.
 
-| Algorithm | Time (s) | Δ vs Best | Route Length | Δ vs Best | Parameters |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Greedy v2 | **0.0023** | **BASELINE** | 2985.82 | +17.31% | `start_point=0` |
-| Dynamic-gravity v2 | 0.0186 | +696% | 2726.36 | +7.12% | `delta=0.5` |
-| Dynamic-gravity v1 | 0.0321 | +1269% | 2837.78 | +11.50% | `delta=0.5` |
-| **Angular-radial v2** | 0.1346 | +5647% | **2545.21** | **BASELINE** | `look_ahead=1001` |
-| Angular-radial v1 | 0.2555 | +10809% | **2545.21** | **BASELINE** | `look_ahead=1001` |
+| Algorithm             | Time (s)   | Δ vs Best    | Route Length | Δ vs Best    | Parameters        |
+|:----------------------|:-----------|:-------------|:-------------|:-------------|:------------------|
+| Greedy v2             | **0.0023** | **BASELINE** | 2985.82      | +17.31%      | `start_point=0`   |
+| Dynamic-gravity v2    | 0.0186     | +696%        | 2726.36      | +7.12%       | `delta=0.5`       |
+| Dynamic-gravity v1    | 0.0321     | +1269%       | 2837.78      | +11.50%      | `delta=0.5`       |
+| **Angular-radial v2** | 0.1346     | +5647%       | **2545.21**  | **BASELINE** | `look_ahead=1001` |
+| Angular-radial v1     | 0.2555     | +10809%      | **2545.21**  | **BASELINE** | `look_ahead=1001` |
 
 ### Key Insights & Analysis
 
@@ -316,36 +323,6 @@ Our comprehensive benchmarking reveals a clear performance-quality tradeoff acro
 - **Memory Efficiency:** Pre-allocated arrays and minimal copying
 - **Cache Optimization:** Intelligent memoization and reuse
 - **Vectorized Operations:** NumPy-based efficient computations
-
----
-
-## Author
-
-**Alexander Suvorov**
-
-- Researcher specializing in computational optimization and high-performance algorithms
-- Focused on bridging theoretical computer science with practical engineering applications
-- This project represents extensive research into spatial optimization techniques
-
-*Explore other projects on [GitHub](https://github.com/smartlegionlab).*
-
-## Related Research
-
-For those interested in the theoretical foundations:
-
-- **Exact TSP Solutions (TSP ORACLE):** [exact-tsp-solver](https://github.com/smartlegionlab/exact-tsp-solver) - Optimal solutions for small instances
-- **Smart TSP Benchmark** - [Smart TSP Benchmark](https://github.com/smartlegionlab/smart-tsp-benchmark)  is a professional algorithm testing infrastructure with customizable scenarios and detailed metrics.
-- **Spatial Optimization:** Computational geometry approaches for large-scale problems
-- **Heuristic Analysis:** Comparative study of modern TSP approaches
-
-
----
-
-## License
-
-BSD 3-Clause License: **[LICENSE](https://github.com/smartlegionlab/smart-tsp-solver/blob/master/LICENSE)**
-
-Copyright (©) 2026, **[Alexander Suvorov](https://github.com/smartlegionlab)**
 
 ---
 
@@ -727,6 +704,37 @@ PERFORMANCE ANALYSIS:
 
 ---
 
-**Disclaimer:** Performance results shown are for clustered/random distributions. 
+## Author
+
+**Alexander Suvorov**
+
+- Researcher specializing in computational optimization and high-performance algorithms
+- Focused on bridging theoretical computer science with practical engineering applications
+- This project represents extensive research into spatial optimization techniques
+
+*Explore other projects on [GitHub](https://github.com/smartlegionlab).*
+
+---
+
+## License
+
+BSD 3-Clause License: **[LICENSE](https://github.com/smartlegionlab/smart-tsp-solver/blob/master/LICENSE)**
+
+Copyright (©) 2026, **[Alexander Suvorov](https://github.com/smartlegionlab)**
+
+
+---
+
+## Disclaimer
+
+Performance results shown are for clustered/random distributions. 
 Results may vary based on spatial characteristics. 
 Always evaluate algorithms on your specific problem domains.
+
+**By using this software, you agree to the full disclaimer terms.**
+
+**Summary:** Software provided "AS IS" without warranty. You assume all risks.
+
+**Full legal disclaimer:** See [DISCLAIMER.md](https://github.com/smartlegionlab/smart-tsp-solver/blob/master/DISCLAIMER.md)
+
+
